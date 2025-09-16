@@ -56,11 +56,11 @@ public class Prop {
     //Altres métodes
 
     public boolean isCheaperThan(Prop p){
-        return true;
+        return p.price <  this.price;
     }
 
     public boolean sameCity(Prop p){
-        return true;
+        return p.city == this.city;
     }
 
 }

@@ -23,8 +23,40 @@ public class Owner {
     }
 
 
+    //Altres métodes
+
     public void addProp(Prop p){
         props[numProps]= p;
         numProps++;
+    }
+
+    public float cheapestPrice(){
+        float min= props[1].getPrice();
+        for(int i=0 ; i<numProps; i++ ){
+            if( props[i].getPrice()< min){
+                min = props[i].getPrice();
+            }
+        }
+
+        return min;
+    }
+
+    public float expensivePrice(){
+        float max= props[1].getPrice();
+        for(int i=0 ; i<numProps; i++ ){
+            if( props[i].getPrice()> max){
+                max = props[i].getPrice();
+            }
+        }
+
+        return max;
+    }
+
+    public float avaragePrice(){
+        float sum= 0;
+        for(int i=0; i<numProps;i++){
+            sum= props[i].getPrice() + sum;
+        }
+                return sum/numProps;
     }
 }

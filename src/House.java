@@ -33,4 +33,5 @@ public class House extends Prop{
         return swimmingpool;
     }
 
+
 }

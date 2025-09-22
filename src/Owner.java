@@ -18,6 +18,23 @@ public class Owner {
 
     //Setter
 
+
+    public String getName() {
+        return name;
+    }
+
+    public String getAdress() {
+        return adress;
+    }
+
+    public Prop[] getProps() {
+        return props;
+    }
+
+    public int getNumProps() {
+        return numProps;
+    }
+
     public void setName(String name){
         this.name= name;
     }
@@ -72,5 +89,22 @@ public class Owner {
 
         return  nomMin;
     }
+
+    public void sort(){
+        boolean sorted = false;
+        while(!sorted){
+            sorted = true;
+            for(int i= 0; i< numProps-1; i++){
+                if(props[i].getPrice()>props[i+1].getPrice()){
+                    Prop temp= props[i]; //no posam get price per que volem ordenar-ho i dur tot el que hi ha dins sa prop, no només es preu.
+                    props[i]= props[i+1];
+                    props[i+1]= temp;
+                    sorted = false;
+                }
+            }
+        }
+    }
+
+
 
 }

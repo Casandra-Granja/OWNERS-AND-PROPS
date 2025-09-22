@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Prop {
 
     //Atributs
@@ -56,11 +58,11 @@ public class Prop {
     //Altres métodes
 
     public boolean isCheaperThan(Prop p){
-        return p.price <  this.price;
+        return this.getPrice() <  p.getPrice();
     }
 
     public boolean sameCity(Prop p){
-        return p.city == this.city;
+        return this.getCity().equals(p.getCity());
     }
 
 }

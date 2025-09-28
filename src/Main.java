@@ -8,7 +8,52 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Owner[] allOwners = new Owner[5];
+        allOwners = new Owner[5];
+        numOwners = 0;
+        numProps = 0;
+
+        House h1 = new House("H1", "Major 1", "Manacor", 3000, 2,false);
+        House h2 = new House("H2", "Principal 23", "Palma", 4000,2,false);
+
+        h1.setPrice(3000);
+        h2.setPrice(1500);
+
+        h1.setSwimmingpool(true);
+
+        Boat b1 = new Boat("B1", "Moll 15", "Palma", 2.5f,1000,false);
+        Boat b2 = new Boat("B2", "Moll 13", "Palma", 4.0f,50,true);
+
+        b1.setPrice(300);
+        b2.setPrice(2000);
+
+        Owner p1 = new Owner("Paco", "Major 1, Manacor",10);
+        Owner p2 = new Owner("Bel", "Principal 23, Palma",4);
+
+        addOwner(p1);
+        addOwner(p2);
+
+        addProp("Paco", h1);
+        addProp("Paco", b2);
+
+        addProp("Bel", b1);
+        addProp("Bel", h2);
+
+        int numPalma = numPropsInCity(allOwners, "Palma");
+        System.out.printf("%d props in %s. \n", numPalma, "Palma");
+
+        String name = ownerCheapestProp(allOwners);
+        System.out.printf("Owner cheapest prop: %s. \n", name);
+
+        float extend = extendPrices(allOwners);
+        System.out.printf("Extend prices: %f. \n", extend);
+
+        int numBoats = numBoatsMinLength(3.0f, allOwners);
+        System.out.printf("%d Boats larger than %f. \n", numBoats, 3.0f);
+
+        int numPools = numHousesWithPool(allOwners);
+        System.out.printf("%d Pools. \n", numPools);
+
+
     }
 
 
